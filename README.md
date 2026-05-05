@@ -1,84 +1,102 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/c-nj_25d)
-# Assignment 2: Text classification
+# Tweet Gender Classification using BERT
 
-**Deadline:** Jul 25, 2025
+This project implements a text classification pipeline to predict the gender of a Twitter user based on their tweets using a pretrained transformer model.
 
-In this assignment, 
-we are interested in predicting the gender of an author from their tweets.
-The data for this assignments comes from
-a collabortive corpus collection effort from an earlier NLP class.
-Each data instance is a (somewhat old) tweet from a public figure.
+The goal is to explore how modern NLP models can be applied to short, noisy, real-world text data such as tweets, and to build a complete training and evaluation workflow around it.
 
-You can find the data in your repository as two separate files.
-The file [nlp2-a2.train](nlp2-a2.train) contains the training instances,
-and the file [nlp2-a2.test](nlp2-a2.test) contains the test instances.
-Data is formatted as tab-separated files in both cases.
-The columns include:
+---
 
-- column **1** the `id` of the instance (unique across train/test data)
-- column **2** the outcome variable, `gender` of the author.
-    The gender column in the test file is set to `_`
-- column **3** the text
+## Overview
 
-This time there are no numeric features.
-You are required to extract features from the text yourself.
-The provided baseline includes a simple example for simple linear classifiers.
+- Built a full pipeline for tweet-based gender classification  
+- Fine-tuned a pretrained BERT model on labeled tweet data  
+- Implemented preprocessing, training, and evaluation steps  
+- Analyzed model behavior and common prediction issues (e.g., class imbalance)  
 
-Your task is to predict the gender of the authors in the test file,
-and write your predictions to a file formatted as a tab-separated file
-with two columns. The first column should be the id of the test instance
-and the second should be the prediction. The following is an example
-of the expected format.
+---
 
-```
-id      gender
-137671  male
-12176   male
-91952   female
-47191   female
-137759  female
-81933   male
-103410  female
-...
-```
+## Features
 
-The filename for the predictions file should be like `a2-<method>.predictions`,
-where, `<method>` is a (short) string that identifies your approach.
-The method name you use for the file will be visible on the scoreboard
-(see below).
-You are recommended to use understandable method names.
-For example, if your method is based on a recurrent network,
-`rnn`  may be a good choice.
-You are encouraged to submit multiple sets of predictions
-(e.g., one with a traditional method, one with a neural method).
+- End-to-end text classification pipeline  
+- Transformer-based model (BERT)  
+- Data preprocessing and tokenization  
+- Training and evaluation workflow  
+- Performance analysis and debugging  
 
-For each approach, the main Python script should be named `a2-<method>.py`.
-You are free to structure your code as multiple files
-(and share code across different approaches).
-However, the main file for each approach should be named as instructed above.
+---
 
-You are also provided with [a baseline](baseline.py) implementation of
-a simple linear regression model using scikit-learn library. The example
-also demonstrates the correct output format.
-**Do not** modify the baseline,
-even if you decide to improve on it, copy it to `a2-<method>.py`,
-and modify the new file.
+## Installation
 
-You are welcome to use any method, tool or library of your choice.
-You can also make use of additional resources.
+Clone the repository and install dependencies:
 
-## Submissions and scoreboard
+git clone https://github.com/yourusername/Gender-Classification-TweetBERT.git
 
-All assignments will be released through GitHub classroom.  The
-assignment link will be provided on [the private course
-repository](https://github.com/snlp2-2025/snlp2).
+cd Gender-Classification-TweetBERT
 
-For each assignment we will keep a scoreboard
-at [the private course repository](https://github.com/snlp2-2025/snlp2).
-Each team is required to submit at least one prediction before the deadline.
-You are welcome to submit new predictions as you improve your system
-(the scoreboard will be updated once a day).
-The scoreboard will show at most three (best) approaches from each team.
+pip install -r requirements.txt
 
-All code you use for the assignments should be pushed to your
-assignment repository.
+---
+
+## Train the model:
+python train.py
+
+## Evaluate the model:
+python evaluate.py
+
+## Predict on new data:
+from model import predict
+
+text = "I love playing football on weekends"
+
+prediction = predict(text)
+
+print(prediction)
+
+---
+
+## Approach
+
+Approach
+
+The model is based on a pretrained BERT architecture, which is fine-tuned for binary text classification.
+
+Key steps:
+
+- Text preprocessing and tokenization
+- Conversion to model input format (input IDs, attention masks)
+- Fine-tuning on labeled tweet data
+- Evaluation using standard classification metrics
+
+---
+
+## Results
+
+The model achieves reasonable performance on tweet classification and performance is affected by:
+
+- Class imbalance
+
+- Noisy and informal language in tweets
+
+Further improvements could include:
+
+- Better data balancing strategies
+
+- Hyperparameter tuning
+
+- Using domain-specific models
+
+---
+
+## Limitations
+
+- Dataset size and quality limit performance
+
+- Gender prediction from text is inherently noisy
+
+- Potential bias in both data and pretrained models
+
+---
+
+## Tech Stack
+
+Python, Pytorch/Transformers, Numpy/Pandas, Scikit-learn
